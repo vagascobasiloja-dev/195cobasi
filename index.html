@@ -723,6 +723,83 @@ svg.ic{display:block;width:1em;height:1em;flex:none}
 .vd .vb{gap:2px}
 .vd .cp{font-size:.56rem;padding:0 3px}
 }
+
+
+/* ----- painel do dia (início) ----- */
+.dash{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:0 0 36px;align-items:start}
+.dcard{min-width:0;background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;min-height:100%;box-sizing:border-box}
+.dhead{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.dhead h3{margin:0;font-size:1.02rem;font-weight:700;color:var(--cb-navy)}
+.dic{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;color:#fff;background:#7eb339}
+#dAtd .dic{background:#1f67c9}#dAnv .dic{background:#ff8200}
+.dic svg{width:18px;height:18px}
+.dbody{flex:1}
+.dring{position:relative;width:150px;height:150px;margin:0 auto 16px}
+.dring svg{width:100%;height:100%;display:block}
+.darc{transition:stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1)}
+.dpc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.dpc b{font-size:2rem;font-weight:800;color:var(--cb-navy);letter-spacing:-.03em;line-height:1}
+.dpc span{font-size:.78rem;color:var(--mute);margin-top:4px}
+.dtasks,.datd,.dnext{list-style:none;margin:0;padding:0}
+.dtasks li{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:.86rem}
+.dck{width:20px;height:20px;border-radius:50%;border:2px solid #dadada;flex:none;display:flex;align-items:center;justify-content:center;color:#fff}
+.dck svg{width:12px;height:12px}
+.dtasks li.ok .dck{background:#7eb339;border-color:#7eb339}
+.dtn{flex:1;min-width:0}
+.dtasks li.ok .dtn{color:var(--mute);text-decoration:line-through}
+.dst{font-size:.72rem;font-weight:700;color:#ff8200;flex:none}
+.dtasks li.ok .dst{color:#7eb339}
+.dtot{display:flex;flex-wrap:wrap;margin:-6px 0 10px}
+.datd{max-height:340px;overflow-y:auto}
+.datd li{border-top:1px solid var(--line)}
+.datd button{display:flex;align-items:center;gap:12px;width:100%;padding:9px 2px;background:transparent;border:0;text-align:left;font:inherit;color:inherit;cursor:pointer;min-height:0;border-radius:0}
+.datd button:hover{background:#e6f5f6}
+.datd .cp{margin:0;flex:none}
+.ddt{width:42px;flex:none;text-align:center;border-radius:10px;background:#f2f2f2;padding:4px 0;line-height:1.05}
+.ddt b{display:block;font-size:1.05rem;color:var(--cb-navy)}
+.ddt small,.dcal small{font-size:.66rem;text-transform:uppercase;color:var(--mute);font-weight:700}
+.dnm{flex:1;min-width:0;display:flex;flex-direction:column}
+.dnm strong{font-size:.84rem;font-weight:700;color:var(--cb-navy);overflow-wrap:anywhere;line-height:1.3}
+.dnm small{font-size:.75rem;color:var(--mute);margin-top:2px}
+.dnm em{font-style:normal;color:#009ca6;font-weight:700}
+.dbig{display:flex;align-items:center;gap:14px;padding:12px;border-radius:14px;background:#fff3e6;margin-bottom:10px}
+.dbig.hj{background:#ff8200}.dbig.hj strong,.dbig.hj small{color:#fff}
+.dbig .dnm strong{white-space:normal;font-size:.92rem}
+.dbig .dnm small::first-letter{text-transform:uppercase}
+.dcal{width:58px;flex:none;background:#fff;border-radius:12px;text-align:center;padding:6px 0;box-shadow:0 1px 3px rgba(0,0,0,.1);line-height:1.1}
+.dcal small{color:#ff8200}
+.dcal b{display:block;font-size:1.5rem;font-weight:800;color:var(--cb-navy)}
+.dsub{margin:14px 0 4px;font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.dnext li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:.86rem;font-weight:600}
+.dnext .meta{font-weight:400;font-size:.78rem}
+.dempty{text-align:center;padding:24px 0}
+.dlink{margin-top:16px;align-self:flex-start;background:transparent;border:0;padding:0;min-height:0;color:#009ca6;font:inherit;font-weight:700;font-size:.86rem;cursor:pointer}
+.dlink:hover{text-decoration:underline}
+@media (max-width:1100px){.dash{grid-template-columns:repeat(2,minmax(0,1fr))}#dAnv{grid-column:1/-1}}
+@media (max-width:760px){.dash{grid-template-columns:1fr;gap:14px;margin-bottom:28px}#dAnv{grid-column:auto}.dcard{padding:16px}}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dcard{background:var(--surface)}}
+/* ----- identificação do gerente ----- */
+.abwho{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:3px;line-height:1.2}
+.abuser{background:transparent;border:0;padding:0;margin:0;color:#fff;font:inherit;font-size:.78rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:5px;min-height:0}
+.abuser[hidden]{display:none}
+.abuser:hover{text-decoration:underline}
+.abuser svg{width:14px;height:14px}
+@media (max-width:960px){.abwho{margin-left:auto}}
+.gerovl{background:rgba(36,51,83,.82);z-index:400}
+.gerbal{max-width:460px;width:100%;text-align:center;padding:30px 28px 28px}
+.gertop{display:flex;flex-direction:column;align-items:center;background:var(--cb-turq,#009ca6);color:#fff;border-radius:12px;padding:14px;margin-bottom:22px}
+.gertop strong{font-size:1.35rem;font-weight:800;font-style:italic;letter-spacing:-.03em}
+.gertop span{font-size:.64rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.85;margin-top:2px}
+.gerperg{margin:0 0 22px;font-size:1.08rem;font-weight:700;color:var(--ink);line-height:1.4}
+.gerops{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gerop{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 10px;border:2px solid var(--line);border-radius:14px;background:var(--surface,#fff);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;transition:border-color .15s,background .15s}
+.gerop:hover,.gerop:focus-visible{border-color:var(--cb-turq,#009ca6);background:#e6f5f6;outline:none}
+.gerav{width:54px;height:54px;border-radius:50%;background:var(--cb-turq,#009ca6);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.1rem;font-weight:800}
+.gerop[data-ger="Ana Cristina"] .gerav{background:#ff8200}
+.gernm{font-size:1rem}
+#saud{font-weight:800;margin-right:6px}
+#saud:empty{display:none}
+@media (max-width:420px){.gerops{grid-template-columns:1fr}.gerop{flex-direction:row;padding:12px 16px}.gerav{width:42px;height:42px;font-size:.95rem}}
 </style>
 </head>
 <body class="home">
@@ -753,11 +830,17 @@ svg.ic{display:block;width:1em;height:1em;flex:none}
 <button class="menu" id="menuBtn" aria-label="Abrir menu" aria-controls="side" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 <div class="abrand" aria-hidden="true"><strong>Gestor Cobasi</strong><span>Fortaleza Meireles</span></div>
 <div class="busca" role="search"><input type="search" id="busca" placeholder="Busque uma página, colaborador ou link" autocomplete="off" aria-label="Buscar no painel" aria-controls="buscaRes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><div class="bres" id="buscaRes" role="listbox" hidden></div></div>
-<span class="abdate" id="abData"></span>
+<div class="abwho"><span class="abdate" id="abData"></span><button type="button" class="abuser" id="abUser" hidden title="Trocar gerente"></button></div>
 </header>
 <main>
 <div id="home">
-<div class="strip"><span class="sic" aria-hidden="true" data-ic="calendar"></span><span id="hoje"></span></div>
+<div class="strip"><span class="sic" aria-hidden="true" data-ic="calendar"></span><span><b id="saud"></b><span id="hoje"></span></span></div>
+<h2 class="sect">Painel do dia</h2>
+<div class="dash">
+<section class="dcard" id="dAtv" aria-labelledby="dAtvT"><div class="dhead"><span class="dic" data-ic="tasks"></span><h3 id="dAtvT">Atividades diárias em andamento</h3></div><div class="dbody" id="dAtvB"></div><button class="dlink" data-go="atv">Abrir atividades</button></section>
+<section class="dcard" id="dAtd" aria-labelledby="dAtdT"><div class="dhead"><span class="dic" data-ic="steth"></span><h3 id="dAtdT">Atestados do mês</h3></div><div class="dbody" id="dAtdB"></div><button class="dlink" data-go="atd">Abrir atestados</button></section>
+<section class="dcard" id="dAnv" aria-labelledby="dAnvT"><div class="dhead"><span class="dic" data-ic="cake"></span><h3 id="dAnvT">Próximo aniversário</h3></div><div class="dbody" id="dAnvB"></div><button class="dlink" data-go="anv">Abrir aniversários</button></section>
+</div>
 <h2 class="sect">Acesso rápido</h2>
 <div class="chips">
 <button class="htile" data-go="atv"><span class="hbody"><span class="htit">Atividades</span><span class="hdesc">Tarefas do dia</span></span><span class="hic" data-ic="tasks"></span></button>
@@ -896,6 +979,16 @@ svg.ic{display:block;width:1em;height:1em;flex:none}
 </form>
 </div>
 
+<div id="gerModal" class="ovl gerovl" hidden>
+<div class="bal gerbal" role="dialog" aria-modal="true" aria-labelledby="gerPerg">
+<div class="gertop"><strong>Gestor Cobasi</strong><span>Fortaleza Meireles</span></div>
+<p id="gerPerg" class="gerperg"></p>
+<div class="gerops">
+<button type="button" class="gerop" data-ger="Vinicius"><span class="gerav">V</span><span class="gernm">Vinicius</span></button>
+<button type="button" class="gerop" data-ger="Ana Cristina"><span class="gerav">AC</span><span class="gernm">Ana Cristina</span></button>
+</div>
+</div>
+</div>
 <div id="tipoModal" class="ovl" hidden>
 <div class="bal" role="dialog" aria-modal="true" aria-labelledby="tipoTit">
 <p id="tipoTit" style="margin:0 0 4px;font-weight:700">O que deseja lançar neste dia?</p>
@@ -1023,7 +1116,32 @@ var nl=LINKS.reduce(function(s,g){return s+g[1].filter(function(l){return l[2];}
 $("hLnkD").textContent=nl+" acessos rápidos";
 var ot=objTot(hj.getFullYear(),hj.getMonth());$("hObjD").innerHTML=OBJ.map(function(t){return '<span>'+OBJ_ICO[t[0]]+esc(t[1])+' '+ot[t[0]]+'</span>';}).join("")+'<span class="meta" style="font-weight:400">em '+mn+'</span>';
 var ns=S.senhas.length;$("hSenD").textContent=ns?ns+(ns===1?" acesso guardado":" acessos guardados"):"Nenhuma cadastrada";
+renderDash(hj,h,ym,mn,ts,r,fe,all,ano);
 }
+function renderDash(hj,h,ym,mn,ts,r,fe,all,ano){
+/* atividades: gráfico em círculo */
+var pc=ts.length?Math.round(fe*100/ts.length):0,R=52,C=2*Math.PI*R,cor=pc===100?"#7eb339":"#009ca6";
+var lst=ts.map(function(t){var ok=!!r[h+"|"+t.id];return '<li class="'+(ok?"ok":"")+'"><span class="dck" aria-hidden="true">'+(ok?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':"")+'</span><span class="dtn">'+esc(t.nome)+'</span><span class="dst">'+(ok?"Concluída":"Pendente")+'</span></li>';}).join("");
+$("dAtvB").innerHTML='<div class="dring"><svg viewBox="0 0 120 120" role="img" aria-label="'+pc+'% das atividades de hoje concluídas"><circle cx="60" cy="60" r="'+R+'" fill="none" stroke="#e6f5f6" stroke-width="12"/><circle class="darc" cx="60" cy="60" r="'+R+'" fill="none" stroke="'+cor+'" stroke-width="12" stroke-linecap="round" stroke-dasharray="'+C.toFixed(2)+'" stroke-dashoffset="'+(C*(1-pc/100)).toFixed(2)+'" transform="rotate(-90 60 60)"/></svg><div class="dpc"><b>'+pc+'%</b><span>'+fe+' de '+ts.length+'</span></div></div>'
++(ts.length?'<ul class="dtasks">'+lst+'</ul>':'<p class="meta dempty">Sem atividades programadas para hoje.</p>');
+/* atestados do mês vigente, em ordem cronológica, agrupados por período */
+var ev=[],NM={};todos().forEach(function(c){NM[c[0]]=c[1];});["a","f","d"].forEach(function(t){var o=S[TK[t]]||{};Object.keys(o).forEach(function(pn){if(!NM[pn])return;var L=o[pn].filter(function(d){return d.indexOf(ym+"-")===0;}).sort(),vis={};L.forEach(function(d){if(vis[d])return;var x=seqInfo(pn,t,d,o[pn]);var ini=x.ini<ym+"-01"?ym+"-01":x.ini;L.forEach(function(k){if(k>=x.ini&&k<=x.fim)vis[k]=1;});ev.push({p:pn,n:NM[pn],t:t,ini:ini,fim:x.fim,ri:x.ini,tot:x.tot});});});});
+ev.sort(function(a,b){return a.ini<b.ini?-1:a.ini>b.ini?1:a.n.localeCompare(b.n,"pt-BR");});
+var tt={a:0,f:0,d:0};ev.forEach(function(e){tt[e.t]++;});
+$("dAtdT").textContent="Atestados de "+mn;
+$("dAtdB").innerHTML=ev.length?'<div class="dtot"><span class="cp t-a">Atestados '+tt.a+'</span><span class="cp t-f">Faltas '+tt.f+'</span><span class="cp t-d">Declarações '+tt.d+'</span></div><ol class="datd">'+ev.map(function(e){var at=h>=e.ri&&h<=e.fim;var per=e.ri===e.fim?fBr(e.ri).slice(0,5):fBr(e.ri).slice(0,5)+" a "+fBr(e.fim).slice(0,5);return '<li><button type="button" data-dp="'+esc(e.p)+'" data-dk="'+e.ini+'"><span class="ddt"><b>'+pad(pIso(e.ini).getDate())+'</b><small>'+MABR[pIso(e.ini).getMonth()]+'</small></span><span class="dnm"><strong>'+esc(e.n)+'</strong><small>'+per+' · '+e.tot+(e.tot===1?" dia":" dias")+(at?' · <em>em andamento</em>':'')+'</small></span><span class="cp t-'+e.t+'">'+TROT[e.t]+'</span></button></li>';}).join("")+'</ol>':'<p class="meta dempty">Nenhum atestado, falta ou declaração em '+mn+'.</p>';
+/* próximo aniversário */
+var L2=all.map(function(p){var bd=new Date(ano,p.m,p.d);if(iso(bd)<h)bd=new Date(ano+1,p.m,p.d);return{n:p.n,bd:bd,k:iso(bd)};}).sort(function(a,b){return a.k<b.k?-1:a.k>b.k?1:0;});
+if(!L2.length){$("dAnvB").innerHTML='<p class="meta dempty">Nenhum aniversário cadastrado.</p>';return;}
+var base=new Date(hj.getFullYear(),hj.getMonth(),hj.getDate());
+function falta(b){var n=Math.round((b-base)/864e5);return n===0?"É hoje!":n===1?"Amanhã":"Faltam "+n+" dias";}
+var hojeL=L2.filter(function(x){return x.k===h;}),pri=hojeL.length?hojeL:[L2[0]].concat(L2.slice(1).filter(function(x){return x.k===L2[0].k;}));
+var resto=L2.filter(function(x){return pri.indexOf(x)<0;}).slice(0,3);
+$("dAnvT").textContent=hojeL.length?"Aniversário hoje":"Próximo aniversário";
+$("dAnvB").innerHTML=pri.map(function(x){return '<div class="dbig'+(x.k===h?' hj':'')+'"><span class="dcal"><small>'+MABR[x.bd.getMonth()]+'</small><b>'+pad(x.bd.getDate())+'</b></span><span class="dnm"><strong>'+esc(x.n)+'</strong><small>'+x.bd.toLocaleDateString("pt-BR",{weekday:"long"})+' · '+falta(x.bd)+'</small></span></div>';}).join("")
++(resto.length?'<p class="dsub">Em seguida</p><ul class="dnext">'+resto.map(function(x){return '<li><span>'+esc(primNome(x.n))+'</span><span class="meta">'+pad(x.bd.getDate())+'/'+MABR[x.bd.getMonth()]+' · '+falta(x.bd).toLowerCase()+'</span></li>';}).join("")+'</ul>':'');
+}
+$("dAtdB").addEventListener("click",function(e){var b=e.target.closest("[data-dp]");if(!b)return;var k=b.getAttribute("data-dk");vAno=+k.slice(0,4);vMes=+k.slice(5,7)-1;vDia=k;ir("atd");renderVis();var v=$("atdVis");if(v)v.scrollIntoView({block:"start"});});
 
 /* atividades */
 var TAREFAS=[
@@ -1460,6 +1578,30 @@ renderAtv();renderObj();renderEpi();renderAtd();renderAniv();renderFer();renderL
 
 
 
+})();
+</script>
+<script>
+/* identificação do gerente e saudação conforme o horário */
+(function(){
+var PERG=["Vamos começar? Por gentileza, identifique o gerente que utilizará este computador.",
+"Antes de prosseguir... Quem estará à frente desta operação hoje?",
+"Olá, gerente! Informe seu nome para iniciarmos.",
+"Identificação necessária: Qual gerente está assumindo o controle deste terminal?",
+"Tudo pronto para começar? Selecione o gerente responsável pelo acesso.",
+"Quem está no comando? Identifique-se para dar início à operação.",
+"Sua vez de assumir! Informe qual gerente utilizará o sistema.",
+"Bem-vindo ao sistema! Por favor, selecione seu perfil de gerente.",
+"Vamos identificar o responsável? Escolha o gerente que estará operando o computador."];
+var KEY="gestor-gerente",m=document.getElementById("gerModal"),u=document.getElementById("abUser"),sd=document.getElementById("saud"),atual="";
+var USVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>';
+function cump(){var h=new Date().getHours();return h>=5&&h<12?"Bom dia":h>=12&&h<18?"Boa tarde":"Boa noite";}
+function aplica(){if(!atual)return;u.innerHTML=USVG+atual;u.hidden=false;sd.textContent=cump()+", "+atual+"!";}
+function pergunta(){document.getElementById("gerPerg").textContent=PERG[Math.floor(Math.random()*PERG.length)];m.hidden=false;var b=m.querySelector(".gerop");if(b)b.focus();}
+m.addEventListener("click",function(e){var b=e.target.closest("[data-ger]");if(!b)return;atual=b.getAttribute("data-ger");try{sessionStorage.setItem(KEY,atual);}catch(x){}m.hidden=true;aplica();});
+u.addEventListener("click",pergunta);
+setInterval(aplica,60000);
+try{atual=sessionStorage.getItem(KEY)||"";}catch(x){}
+if(atual)aplica();else pergunta();
 })();
 </script>
 </body>
