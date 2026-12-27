@@ -1139,6 +1139,67 @@ table.cgs.qbs{min-width:860px;table-layout:fixed}
 .pnw{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .pvx{flex:none;padding:2px!important;width:28px;height:28px;margin:-4px -4px -4px 0}
 .pvx svg{width:17px;height:17px}
+/* quebras: navegação ano > mês > mês aberto, e botão lateral */
+.qbnavt{margin:4px 0 12px}
+.qbyrs .big{display:flex;flex-direction:column;align-items:center;gap:6px}
+.qbyrs .big small{font-size:.74rem;font-weight:600;color:var(--mute);letter-spacing:0}
+.qbmg button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 6px}
+.qbmg .qbmn{display:inline-flex;align-items:center;gap:6px;font-weight:700}
+.qbmg .qbmn i{width:7px;height:7px;border-radius:50%;background:var(--line2)}
+.qbmg .qbmn i.ok{background:#7eb339}
+.qbmg small{font-size:.78rem;font-weight:700;color:var(--mute);font-variant-numeric:tabular-nums}
+.qbcrumb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.qbcrumb b{font-size:1.2rem;font-weight:800;color:var(--cb-navy)}
+.qbvolta{display:inline-flex;align-items:center;gap:4px;padding:7px 12px 7px 8px}
+.qbvolta svg{width:16px;height:16px}
+.qbum .cgbar1 .qbcrumb{margin:0}
+.qbum .cgnv[disabled]{opacity:.35;cursor:default}
+.qblado{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:60;display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 8px;border:0;border-radius:12px 0 0 12px;background:#009ca6;color:#fff;font:inherit;font-size:.78rem;font-weight:700;cursor:pointer;box-shadow:-4px 6px 18px rgba(36,51,83,.25)}
+.qblado span{writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:.04em}
+.qblado svg{width:18px;height:18px}
+.qblado:hover{background:#008c95}
+.qblado[aria-pressed="true"]{background:#ff8200}
+.qblado[aria-pressed="true"]:hover{background:#e67500}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .qbcrumb b{color:#e8edf5}}
+:root[data-theme="dark"] .qbcrumb b{color:#e8edf5}
+@media (max-width:600px){.qblado{padding:10px 6px;font-size:.7rem}}
+/* aviso rápido (toast) */
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:500;background:#243353;color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;font-size:.9rem;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:calc(100vw - 32px);text-align:center}
+.toast.ok{background:#2e7d32}.toast.erro{background:#b45309}
+.toast[hidden]{display:none}
+.qbum .cgchev{display:none}.qbum .cgmt{cursor:default}
+/* atestados: balão ao passar o mouse no dia */
+.vd .vtip{display:none;position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);z-index:30;width:max-content;min-width:220px;max-width:360px;background:#243353;color:#fff;border-radius:10px;padding:10px 12px;box-shadow:0 12px 28px rgba(0,0,0,.28);text-align:left;font-size:.8rem;line-height:1.3;pointer-events:none;white-space:normal}
+.vd .vtip::after{content:"";position:absolute;top:100%;left:50%;margin-left:-6px;border:6px solid transparent;border-top-color:#243353}
+.vd .vtip.l{left:-4px;transform:none}.vd .vtip.l::after{left:22px}
+.vd .vtip.r{left:auto;right:-4px;transform:none}.vd .vtip.r::after{left:auto;right:16px}
+.vd.tem:hover,.vd.tem:focus-visible{z-index:31}
+.vd.tem:hover .vtip,.vd.tem:focus-visible .vtip{display:block}
+.vtip b{display:block;font-size:.72rem;letter-spacing:.06em;opacity:.75;margin-bottom:6px}
+.vtl{display:flex;align-items:center;gap:8px;padding:3px 0}
+.vtl+.vtl{border-top:1px solid rgba(255,255,255,.12)}
+.vtl i{width:9px;height:9px;border-radius:50%;flex:none;border:0}
+.vtn{flex:1;min-width:0;font-weight:600}
+.vtd{flex:none;font-weight:800;background:rgba(255,255,255,.14);border-radius:999px;padding:1px 8px;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* férias: tipo (Domingo Vini, Domingo Ana, Vendedor especializado, Recebimento) */
+.fcops{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fcop{display:flex;align-items:center;gap:10px;padding:14px 12px;border:2px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-weight:700;font-size:.92rem;cursor:pointer;text-align:left}
+.fcop i{width:16px;height:16px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.12)}
+.fcop[data-fc="vini"] i{background:#bfe0fb}.fcop[data-fc="ana"] i{background:#f9c9dc}.fcop[data-fc="vend"] i,.fcop[data-fc="receb"] i{background:#dcdfe3}
+.fcop:hover{border-color:var(--cb-turq)}
+.fcop[aria-checked="true"]{border-color:#009ca6;background:#e6f5f6;box-shadow:0 0 0 2px rgba(0,156,166,.18)}
+.fg td.fv.fc-vini,.fg tbody tr:hover td.fv.fc-vini{background:#bfe0fb;color:#173a5c}
+.fg td.fv.fc-ana,.fg tbody tr:hover td.fv.fc-ana{background:#f9c9dc;color:#6b1f3d}
+.fg td.fv.fc-vend,.fg td.fv.fc-receb,.fg tbody tr:hover td.fv.fc-vend,.fg tbody tr:hover td.fv.fc-receb{background:#dcdfe3;color:#2f3640}
+.ferleg{display:flex;flex-wrap:wrap;gap:8px 16px;margin:-4px 0 12px;font-size:.8rem;font-weight:600;color:var(--ink)}
+.ferleg span{display:inline-flex;align-items:center;gap:6px}
+.ferleg i{width:14px;height:14px;border-radius:4px;border:1px solid rgba(0,0,0,.1)}
+.ferleg i.fc-vini,.fctag.fc-vini,.fcch.fc-vini{background:#bfe0fb;color:#173a5c}
+.ferleg i.fc-ana,.fctag.fc-ana,.fcch.fc-ana{background:#f9c9dc;color:#6b1f3d}
+.ferleg i.fc-vend,.ferleg i.fc-receb,.fctag.fc-vend,.fctag.fc-receb,.fcch.fc-vend,.fcch.fc-receb{background:#dcdfe3;color:#2f3640}
+.fctag{border-radius:999px;padding:0 7px;font-weight:700;font-size:.72rem}
+.fcch{font-weight:700}
+@media (max-width:420px){.fcops{grid-template-columns:1fr}}
 /* ----- painel do dia (início) ----- */
 .dash{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:0 0 36px;align-items:start}
 .dcard{min-width:0;background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;min-height:100%;box-sizing:border-box}
@@ -1348,7 +1409,7 @@ table.cgs.qbs{min-width:860px;table-layout:fixed}
 <input type="date" id="ferData" min="2027-01-01" max="2027-12-31" aria-label="Data de início das férias">
 <button class="pri">Adicionar</button>
 </form>
-<div class="panel"><div style="font-weight:700;margin-bottom:12px;font-size:.8rem;letter-spacing:.08em" id="ferTit"></div><div class="tw" id="ferGrid"></div></div>
+<div class="panel"><div style="font-weight:700;margin-bottom:12px;font-size:.8rem;letter-spacing:.08em" id="ferTit"></div><div class="ferleg" id="ferLeg"></div><div class="tw" id="ferGrid"></div></div>
 <div class="panel"><ul class="list" id="ferLista"></ul></div>
 </section>
 
@@ -1357,7 +1418,7 @@ table.cgs.qbs{min-width:860px;table-layout:fixed}
 </section>
 
 <section id="sen" hidden>
-<div class="panel shero"><div class="shi"><span data-ic="key" aria-hidden="true"></span></div><div style="flex:1;min-width:0"><div style="font-weight:700;margin-bottom:4px">Senhas gerais · loja 195</div><div class="meta">Logins dos sistemas da loja, organizados como na planilha (Nuvem, Fiscal, Omni e Gerencial). Toque em <b>+</b> para incluir, no lápis para editar e na lixeira para excluir. Ficam salvos só neste navegador, sem criptografia, e não vão para o banco de dados.</div></div><div class="snum" id="senNum"></div></div>
+<div class="panel shero"><div class="shi"><span data-ic="key" aria-hidden="true"></span></div><div style="flex:1;min-width:0"><div style="font-weight:700;margin-bottom:4px">Senhas gerais · loja 195</div><div class="meta">Logins dos sistemas da loja, organizados como na planilha (Nuvem, Fiscal, Omni e Gerencial). Toque em <b>+</b> para incluir, no lápis para editar e na lixeira para excluir. Ao salvar, a senha é gravada neste navegador e no banco de dados, e aparece nos outros computadores (sem criptografia).</div></div><div class="snum" id="senNum"></div></div>
 <div class="panel sbar"><input type="search" id="senBusca" placeholder="Buscar por sistema, login ou grupo" aria-label="Buscar por sistema, login ou grupo" autocomplete="off"><div class="sgch" id="senGr" role="group" aria-label="Filtrar por grupo"></div></div>
 <div id="senLista"></div>
 <button class="fab" id="senFab" aria-label="Adicionar senha" title="Adicionar senha">+</button>
@@ -1426,6 +1487,20 @@ table.cgs.qbs{min-width:860px;table-layout:fixed}
 </div>
 </div>
 
+<div id="ferCat" class="ovl" hidden>
+<form class="bal fcbal" id="ferCatForm" role="dialog" aria-modal="true" aria-labelledby="ferCatTit">
+<p id="ferCatTit" style="margin:0 0 4px;font-weight:700;font-size:1.1rem">Escolha o tipo de férias</p>
+<div class="meta" id="ferCatNome" style="margin-bottom:14px"></div>
+<div class="fcops" role="radiogroup" aria-label="Tipo">
+<button type="button" class="fcop" data-fc="vini" role="radio"><i></i>Domingo Vini</button>
+<button type="button" class="fcop" data-fc="ana" role="radio"><i></i>Domingo Ana</button>
+<button type="button" class="fcop" data-fc="vend" role="radio"><i></i>Vendedor especializado</button>
+<button type="button" class="fcop" data-fc="receb" role="radio"><i></i>Recebimento</button>
+</div>
+<p class="meta" id="ferCatErro" style="color:#c0392b;margin:10px 0 0" hidden>Escolha uma opção.</p>
+<div class="acts"><button type="button" class="sec" id="ferCatCan">Cancelar</button><button class="pri">Salvar</button></div>
+</form>
+</div>
 <div id="modal" class="ovl" hidden>
 <div class="bal" role="alertdialog" aria-modal="true" aria-labelledby="modalTxt">
 <p id="modalTxt" style="margin:0 0 6px;font-weight:700">Tem certeza que deseja prosseguir com a exclusão do colaborador?</p>
@@ -1452,7 +1527,8 @@ var SEN_SEED=[{"id":"s195-1","g":"NUVEM","n":"COLETOR","u":"coletorloja195@cobas
 var S={qb:JSON.parse(JSON.stringify(QB_SEED)),cg:{},cgtop:{},cgx:JSON.parse(JSON.stringify(CG_SEED)),tasks:[],done:{},epi:[],atest:{},lock:{},ck:{},anivExtra:[],anivDel:{},folga:{},folgaSeed:0,fer:{},ferSeed:0,fal:{},dec:{},colabExtra:[],colabDel:{},senhas:[],senSeed:0,obj:{}};
 function load(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);for(var k in S)if(o[k])S[k]=o[k];}}catch(e){}}
 function senSemeia(){if(S.senSeed)return;var tem={};S.senhas.forEach(function(x){tem[(x.n+"|"+x.u).toLowerCase()]=1;});SEN_SEED.forEach(function(x){if(!tem[(x.n+"|"+x.u).toLowerCase()])S.senhas.push(JSON.parse(JSON.stringify(x)));});S.senSeed=1;}
-var sbAgenda=null;
+var sbAgenda=null,sbJa=null;
+function toast(t,k){var e=$("toast");if(!e){e=document.createElement("div");e.id="toast";e.setAttribute("role","status");document.body.appendChild(e);}e.className="toast"+(k?" "+k:"");e.textContent=t;e.hidden=false;clearTimeout(e._t);e._t=setTimeout(function(){e.hidden=true;},3200);}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}if(sbAgenda)sbAgenda();}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
 function $(id){return document.getElementById(id);}
@@ -1907,8 +1983,23 @@ return{get:val,isErr:function(v){return v instanceof Err;}};}
 function qbFmt(c,v){if(v===null)return "";if(c.isErr(v))return v.e;if(typeof v==="number")return fR(v);return String(v);}
 function qbNumV(c,ref){var v=c.get(ref);return typeof v==="number"?v:0;}
 function qbAbre(){if(qbAb)return;qbAb={};var c=new Date();if(qbAno===c.getFullYear()){qbAb[c.getMonth()]=1;if(c.getMonth())qbAb[c.getMonth()-1]=1;}else qbAb[0]=1;}
+var qbVista="nav",qbNavAno=null,qbNavMes=null;try{qbVista=localStorage.getItem("qb-vista")||"nav";}catch(x){}
+function qbTotAno(a){var t=0,tem=0;for(var m=0;m<12;m++){if(S.qb[qbYm(a,m)])tem=1;var c=qbCalc(qbCells(a,m));t+=qbNumV(c,"H"+(QBMR[m]+15));}return{t:t,tem:tem};}
+function qbLado(){return '<button type="button" class="qblado" id="qbLado" aria-pressed="'+(qbVista==="completo")+'" title="'+(qbVista==="completo"?"Voltar para a navegação por ano e mês":"Ver a página completa de quebras")+'">'+ICO(qbVista==="completo"?"grid":"chart")+'<span>'+(qbVista==="completo"?"Por ano e mês":"Visão completa")+'</span></button>';}
+function qbLigaLado(){$("qbLado").onclick=function(){qbVista=qbVista==="completo"?"nav":"completo";try{localStorage.setItem("qb-vista",qbVista);}catch(x){}if(qbVista==="completo"&&qbNavAno!=null){qbAno=qbNavAno;qbAb=null;}renderQb();window.scrollTo(0,0);};}
 function renderQb(){
-var R=$("qbRoot"),cur=new Date(),cl=qbModo==="planilha",m,h="";qbAbre();
+var R=$("qbRoot"),cur=new Date(),h;
+if(qbVista==="completo"){qbRenderCompleto(null);return;}
+if(qbNavAno==null){var anos=[2026,2027,2028,2029,2030];
+h='<div class="qbnav"><p class="meta qbnavt">Escolha o ano</p><div class="yrs qbyrs">'+anos.map(function(a){var t=qbTotAno(a);return '<button class="big" data-qa="'+a+'">'+a+'<small>'+(t.tem?'Total geral '+fR(t.t):'Sem lançamentos')+'</small></button>';}).join("")+'</div></div>'+qbLado();
+R.innerHTML=h;R.querySelectorAll("[data-qa]").forEach(function(b){b.onclick=function(){qbNavAno=+b.dataset.qa;renderQb();window.scrollTo(0,0);};});qbLigaLado();return;}
+if(qbNavMes==null){
+h='<div class="qbnav"><div class="qbcrumb"><button type="button" class="sec qbvolta" id="qbVolta">'+ICO("chevL")+'Anos</button><b>'+qbNavAno+'</b></div><p class="meta qbnavt">Escolha o mês</p><div class="mgrid qbmg">'+MESES.map(function(nm,m){var c=qbCalc(qbCells(qbNavAno,m)),v=c.get("H"+(QBMR[m]+15)),tem=!!S.qb[qbYm(qbNavAno,m)],at=qbNavAno===cur.getFullYear()&&m===cur.getMonth();
+return '<button class="'+(at?'hoje':'')+'" data-qm="'+m+'"><span class="qbmn"><i class="'+(tem?'ok':'')+'"></i>'+nm+'</span><small class="'+(tem&&typeof v==="number"?(v<0?'qbneg':'qbpos'):'')+'">'+(tem?qbFmt(c,v):'Sem lançamentos')+'</small></button>';}).join("")+'</div></div>'+qbLado();
+R.innerHTML=h;$("qbVolta").onclick=function(){qbNavAno=null;renderQb();};R.querySelectorAll("[data-qm]").forEach(function(b){b.onclick=function(){qbNavMes=+b.dataset.qm;renderQb();window.scrollTo(0,0);};});qbLigaLado();return;}
+qbAno=qbNavAno;qbRenderCompleto(qbNavMes);}
+function qbRenderCompleto(so){
+var R=$("qbRoot"),cur=new Date(),cl=qbModo==="planilha",m,h="",um=so!=null;qbAbre();
 /* resumo do ano */
 var tot={sr:0,ss:0,tg:0,fa:0,so:0,av:0},ser=[],mx=0;
 for(m=0;m<12;m++){var M=QBMR[m],c=qbCalc(qbCells(qbAno,m)),o={m:m,v:[]};
@@ -1916,11 +2007,12 @@ tot.sr+=qbNumV(c,"H"+(M+12));tot.ss+=qbNumV(c,"H"+(M+13));tot.tg+=qbNumV(c,"H"+(
 var av=qbNumV(c,"D"+(M+4))+qbNumV(c,"D"+(M+5));tot.av+=av;
 [3,4,5,6,7].forEach(function(of){o.v.push(qbNumV(c,"H"+(M+of)));});o.v.push(av);var sm=o.v.reduce(function(a,b){return a+b;},0);o.t=sm;if(sm>mx)mx=sm;ser.push(o);}
 var CORES=QBI.slice(0,5).map(function(x){return x[3];}).concat(["#f1c232"]),NOMES=["Furto","Quebrados","Vencidos","Peixes","Plantas","Avarias rações"];
-h+='<div class="cgroot qbroot'+(cl?' cl':'')+'">';
-h+='<div class="cgbar1"><div class="cgano1"><button type="button" class="cgnv" id="qbAnoAnt" aria-label="Ano anterior">'+ICO("chevL")+'</button><div class="cganot"><small>Loja 195</small><b>'+qbAno+'</b></div><button type="button" class="cgnv" id="qbAnoProx" aria-label="Próximo ano">'+ICO("chevR")+'</button>'+(qbAno!==cur.getFullYear()?'<button type="button" class="cgtx" id="qbAnoHoje">Ano atual</button>':'')+'</div>'
+h+='<div class="cgroot qbroot'+(cl?' cl':'')+(um?' qbum':'')+'">';
+if(um)h+='<div class="cgbar1"><div class="qbcrumb"><button type="button" class="sec qbvolta" id="qbVoltaM">'+ICO("chevL")+qbNavAno+'</button><button type="button" class="cgnv" id="qbMesAnt" aria-label="Mês anterior"'+(so===0?' disabled':'')+'>'+ICO("chevL")+'</button><b>'+MESES[so]+' de '+qbAno+'</b><button type="button" class="cgnv" id="qbMesProx" aria-label="Próximo mês"'+(so===11?' disabled':'')+'>'+ICO("chevR")+'</button></div><div class="cgops"><div class="cgseg" role="group" aria-label="Modo de exibição"><button type="button" data-qbmodo="site" aria-pressed="'+!cl+'">'+ICO("grid")+'Painel</button><button type="button" data-qbmodo="planilha" aria-pressed="'+cl+'">'+ICO("tasks")+'Planilha</button></div></div></div>';
+else h+='<div class="cgbar1"><div class="cgano1"><button type="button" class="cgnv" id="qbAnoAnt" aria-label="Ano anterior">'+ICO("chevL")+'</button><div class="cganot"><small>Loja 195</small><b>'+qbAno+'</b></div><button type="button" class="cgnv" id="qbAnoProx" aria-label="Próximo ano">'+ICO("chevR")+'</button>'+(qbAno!==cur.getFullYear()?'<button type="button" class="cgtx" id="qbAnoHoje">Ano atual</button>':'')+'</div>'
 +'<div class="cgops"><div class="cgseg" role="group" aria-label="Modo de exibição"><button type="button" data-qbmodo="site" aria-pressed="'+!cl+'">'+ICO("grid")+'Painel</button><button type="button" data-qbmodo="planilha" aria-pressed="'+cl+'">'+ICO("tasks")+'Planilha</button></div>'
 +(cl?'':'<button type="button" class="cgtx" id="qbTodos">'+(Object.keys(qbAb).length>=12?"Recolher todos":"Expandir todos")+'</button>')+'</div></div>';
-h+='<div class="qbkpis">'
+if(!um)h+='<div class="qbkpis">'
 +'<div class="cgk"><span class="cgki" style="background:#f6b26b">'+ICO("alert")+'</span><div><small>Total sem rações notificadas / inventário</small><b>'+fR(tot.sr)+'</b><em>Furto, quebrados, vencidos, peixes e plantas</em></div></div>'
 +'<div class="cgk"><span class="cgki" style="background:#f1c232">'+ICO("bag")+'</span><div><small>Avarias de rações</small><b>'+fR(tot.av)+'</b><em>Quebrados + vencidos (coluna D)</em></div></div>'
 +'<div class="cgk"><span class="cgki" style="background:#45818e">'+ICO("chart")+'</span><div><small>Total geral / sem sobra</small><b>'+fR(tot.ss)+'</b><em>Inclui avarias e falta de inventário</em></div></div>'
@@ -1932,11 +2024,11 @@ for(i=0;i<=4;i++){var vv=tk*i;g+='<line x1="'+L+'" x2="'+(W-6)+'" y1="'+y(vv)+'"
 ser.forEach(function(o){var x0=L+gw*o.m+gw*.2,bw=gw*.6,acc=0,sel=qbAb[o.m];g+='<g class="qbg'+(sel?' sel':'')+'" data-qbir="'+o.m+'"><rect x="'+(L+gw*o.m+2)+'" y="'+T+'" width="'+(gw-4)+'" height="'+(H-T-B)+'" class="hit" rx="6"/>';
 o.v.forEach(function(v,j){if(v<=0)return;var y1=y(acc+v),y0=y(acc);g+='<rect x="'+x0+'" y="'+y1+'" width="'+bw+'" height="'+Math.max(0,y0-y1)+'" fill="'+CORES[j]+'"><title>'+MESES[o.m]+' · '+NOMES[j]+': '+fR(v)+'</title></rect>';acc+=v;});
 g+='<text x="'+(L+gw*o.m+gw/2)+'" y="'+(H-8)+'" text-anchor="middle" class="qax qmx">'+MABR[o.m]+'</text></g>';});}
-h+='<div class="panel ochart qbchart"><div class="head" style="margin-bottom:6px"><div style="font-weight:700">Quebras por mês</div><span class="meta">Clique num mês para abri-lo</span></div><div class="oleg">'+NOMES.map(function(n,j){return '<span><i style="background:'+CORES[j]+'"></i>'+n+'</span>';}).join("")+'</div>'+(mx?'<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Quebras por mês em '+qbAno+'">'+g+'</svg>':'<p class="meta dempty">Sem quebras lançadas em '+qbAno+'.</p>')+'</div>';
-h+='<div class="cgsticky"><nav class="cgchips" aria-label="Meses">'+MABR.map(function(a,mm){var at=qbAno===cur.getFullYear()&&mm===cur.getMonth();return '<button type="button" class="cgchip'+(at?' at':'')+'" data-qbir="'+mm+'"><i class="'+(S.qb[qbYm(qbAno,mm)]?"ok":"")+'"></i>'+a+'</button>';}).join("")+'</nav>'
+if(!um)h+='<div class="panel ochart qbchart"><div class="head" style="margin-bottom:6px"><div style="font-weight:700">Quebras por mês</div><span class="meta">Clique num mês para abri-lo</span></div><div class="oleg">'+NOMES.map(function(n,j){return '<span><i style="background:'+CORES[j]+'"></i>'+n+'</span>';}).join("")+'</div>'+(mx?'<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Quebras por mês em '+qbAno+'">'+g+'</svg>':'<p class="meta dempty">Sem quebras lançadas em '+qbAno+'.</p>')+'</div>';
+h+='<div class="cgsticky">'+(um?'':'<nav class="cgchips" aria-label="Meses">'+MABR.map(function(a,mm){var at=qbAno===cur.getFullYear()&&mm===cur.getMonth();return '<button type="button" class="cgchip'+(at?' at':'')+'" data-qbir="'+mm+'"><i class="'+(S.qb[qbYm(qbAno,mm)]?"ok":"")+'"></i>'+a+'</button>';}).join("")+'</nav>')
 +'<div class="cgfx"><span class="cgref" id="qbRef">'+qbAno+'</span><span class="cgfxi">fx</span><span class="cgfxv" id="qbFxV">Clique numa célula para ver o valor ou a fórmula.</span></div></div>';
 h+='<div class="cgmeses">';
-for(m=0;m<12;m++){var M2=QBMR[m],ym=qbYm(qbAno,m),cells=qbCells(qbAno,m),cc=qbCalc(cells),atual=qbAno===cur.getFullYear()&&m===cur.getMonth(),ab=cl||qbAb[m],novo=!S.qb[ym];
+for(m=0;m<12;m++){if(um&&m!==so)continue;var M2=QBMR[m],ym=qbYm(qbAno,m),cells=qbCells(qbAno,m),cc=qbCalc(cells),atual=qbAno===cur.getFullYear()&&m===cur.getMonth(),ab=cl||qbAb[m]||um,novo=!S.qb[ym];
 var vsr=cc.get("H"+(M2+12)),vss=cc.get("H"+(M2+13)),vtg=cc.get("H"+(M2+15));
 function inp(ref,extra){var raw=cells[ref],isF=raw!=null&&String(raw).charAt(0)==="=",v=cc.get(ref);return '<input class="qbin'+(isF?' fx':'')+(extra||'')+(cc.isErr(v)?' erro':'')+'" data-q="'+ym+'|'+ref+'" data-ref="'+ref+'" value="'+cgEsc(qbFmt(cc,v))+'" spellcheck="false" aria-label="'+MESES[m]+' '+ref+'">';}
 h+='<section class="cgbloco qbbloco'+(atual?' atual':'')+(ab?'':' fechado')+'" id="qbM'+m+'">'
@@ -1953,8 +2045,9 @@ QBT.forEach(function(x){var n=M2+x[0];if(x[0]===12||x[0]===15)h+='<tr class="qbs
 h+='<tr class="qbtot"><td colspan="3" class="qbvz"></td><th colspan="4" class="qbtl">'+x[1]+'</th><td class="qbtv" style="--qt:'+x[2]+'">'+inp("H"+n," qbf")+'</td></tr>';});
 h+='</table></div></div></section>';}
 h+='</div><p class="meta cgleg"><span class="cgfxi2">fx</span> As fórmulas são as da planilha, célula a célula (ex.: <b>H5 =SUM(B5,C5,E5,F5,G5)</b>; <b>H15 =SUM(H5,H6,H7,H8,H9,D6,D7,H11)</b>; <b>H17 =SUM(H12-H15)</b>). Toda célula pode ser editada: digite um valor, um texto ou uma fórmula começando com <b>=</b> (SUM, intervalos como B5:G5 e + − * /). Os meses que ainda não existiam na planilha começam com as fórmulas padrão.</p></div>';
-R.innerHTML=h;
-$("qbAnoAnt").onclick=function(){qbAno--;qbAb=null;renderQb();};$("qbAnoProx").onclick=function(){qbAno++;qbAb=null;renderQb();};
+R.innerHTML=h+qbLado();qbLigaLado();
+if(um){$("qbVoltaM").onclick=function(){qbNavMes=null;renderQb();};$("qbMesAnt").onclick=function(){if(qbNavMes>0){qbNavMes--;renderQb();}};$("qbMesProx").onclick=function(){if(qbNavMes<11){qbNavMes++;renderQb();}};}
+if($("qbAnoAnt"))$("qbAnoAnt").onclick=function(){qbAno--;qbAb=null;renderQb();};if($("qbAnoProx"))$("qbAnoProx").onclick=function(){qbAno++;qbAb=null;renderQb();};
 if($("qbAnoHoje"))$("qbAnoHoje").onclick=function(){qbAno=cur.getFullYear();qbAb=null;renderQb();};
 if($("qbTodos"))$("qbTodos").onclick=function(){var t=Object.keys(qbAb).length>=12;qbAb={};if(!t)for(var q=0;q<12;q++)qbAb[q]=1;renderQb();};
 R.querySelectorAll("[data-qbmodo]").forEach(function(b){b.onclick=function(){qbModo=b.getAttribute("data-qbmodo");try{localStorage.setItem("qb-modo",qbModo);}catch(x){}renderQb();};});
@@ -2062,7 +2155,8 @@ var g="";["D","S","T","Q","Q","S","S"].forEach(function(w){g+='<div class="wd">'
 for(i=0;i<prim;i++)g+='<div></div>';
 for(i=1;i<=nd;i++){var k=pre+pad(i),L=dias[k]||[],c={a:0,f:0,d:0};L.forEach(function(x){c[x.t]++;});
 var dica=L.length?fBr(k)+"\n"+L.map(function(x){return x.c[1]+" — "+seqTxt(x.t,seqInfo(x.c[0],x.t,k));}).join("\n"):fBr(k)+" · nenhum lançamento";
-g+='<button class="vd'+(k===hj?" hoje":"")+(vDia===k?" sel":"")+'" data-vd="'+k+'" title="'+esc(dica)+'" aria-label="Dia '+i+': '+L.length+(L.length===1?' lançamento':' lançamentos')+'"><span class="dn">'+i+'</span><span class="vb">'+TIPOS.map(function(t){return c[t[0]]?'<span class="cp t-'+t[0]+'">'+t[1].charAt(0)+' '+c[t[0]]+'</span>':'';}).join("")+'</span></button>';}
+var col=(prim+i-1)%7,tip=L.length?'<span class="vtip'+(col<2?' l':col>4?' r':'')+'" role="tooltip"><b>'+pad(i)+'/'+pad(vMes+1)+'</b>'+L.map(function(x){var q=seqInfo(x.c[0],x.t,k);return '<span class="vtl"><i class="t-'+x.t+'"></i><span class="vtn">'+esc(x.c[1])+'</span><span class="vtd">'+q.n+' / '+q.tot+(q.tot===1?' dia':' dias')+'</span></span>';}).join("")+'</span>':'';
+g+='<button class="vd'+(k===hj?" hoje":"")+(vDia===k?" sel":"")+(L.length?" tem":"")+'" data-vd="'+k+'" aria-label="Dia '+i+': '+esc(L.length?L.map(function(x){var q=seqInfo(x.c[0],x.t,k);return x.c[1]+", "+TNOME[x.t]+" "+q.n+" de "+q.tot+(q.tot===1?" dia":" dias");}).join("; "):"nenhum lançamento")+'"><span class="dn">'+i+'</span><span class="vb">'+TIPOS.map(function(t){return c[t[0]]?'<span class="cp t-'+t[0]+'">'+t[1].charAt(0)+' '+c[t[0]]+'</span>':'';}).join("")+'</span>'+tip+'</button>';}
 var det="";
 if(vDia&&vDia.indexOf(pre)===0){var Ld=dias[vDia]||[];
 det='<div class="vdet"><div class="vdh"><strong>'+pIso(vDia).toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+'</strong><span class="meta">'+(Ld.length?Ld.length+(Ld.length===1?" pessoa":" pessoas"):"Nenhum lançamento neste dia")+'</span></div>'
@@ -2155,9 +2249,19 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("modal")
 function pIso(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2]);}
 function fBr(s){return s.split("-").reverse().join("/");}
 function fimFer(s){var d=pIso(s);d.setDate(d.getDate()+29);return iso(d);}
-$("ferForm").onsubmit=function(e){e.preventDefault();var n=$("ferNome").value.trim().toUpperCase();if(!n)return;
-(S.fer[ferAno]=S.fer[ferAno]||[]).push({id:uid(),n:n,ini:$("ferData").value||"",w:0});
-$("ferNome").value="";$("ferData").value="";save();renderFer();};
+var FCAT={vini:"Domingo Vini",ana:"Domingo Ana",vend:"Vendedor especializado",receb:"Recebimento"},fcCtx=null,fcSel=null;
+function abreFerCat(ctx){fcCtx=ctx;fcSel=ctx.c||null;$("ferCatNome").textContent=ctx.n+(ctx.ini?" · início "+fBr(ctx.ini):"");$("ferCatErro").hidden=true;marcaFc();$("ferCat").hidden=false;var b=document.querySelector('#ferCat .fcop[aria-checked="true"]')||document.querySelector("#ferCat .fcop");b.focus();}
+function marcaFc(){document.querySelectorAll("#ferCat .fcop").forEach(function(b){b.setAttribute("aria-checked",b.dataset.fc===fcSel);});}
+function fechaFerCat(){$("ferCat").hidden=true;fcCtx=null;}
+document.querySelectorAll("#ferCat .fcop").forEach(function(b){b.onclick=function(){fcSel=b.dataset.fc;$("ferCatErro").hidden=true;marcaFc();};});
+$("ferCatCan").onclick=fechaFerCat;
+$("ferCat").onclick=function(e){if(e.target===$("ferCat"))fechaFerCat();};
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("ferCat").hidden)fechaFerCat();});
+$("ferCatForm").onsubmit=function(e){e.preventDefault();if(!fcSel){$("ferCatErro").hidden=false;return;}var x=fcCtx;if(!x)return;
+if(x.id){var p=(S.fer[ferAno]||[]).filter(function(q){return q.id===x.id;})[0];if(p)p.c=fcSel;}
+else{(S.fer[ferAno]=S.fer[ferAno]||[]).push({id:uid(),n:x.n,ini:x.ini,w:0,c:fcSel});$("ferNome").value="";$("ferData").value="";}
+fechaFerCat();save();renderFer();};
+$("ferForm").onsubmit=function(e){e.preventDefault();var n=$("ferNome").value.trim().toUpperCase();if(!n)return;abreFerCat({n:n,ini:$("ferData").value||""});};
 function renderFer(){
 var ano=2027,hj=iso(new Date()),L=(S.fer[ano]||[]).slice(),m,d;
 L.sort(function(a,b){if(!a.ini&&!b.ini)return 0;if(!a.ini)return 1;if(!b.ini)return -1;return a.ini<b.ini?-1:a.ini>b.ini?1:0;});
@@ -2165,13 +2269,15 @@ $("ferTit").textContent="FÉRIAS COBASI MEIRELES "+ano;
 var h0='<th class="nm"></th>',h1='<th class="nm">NOME / DATA</th>',h2='<th class="nm"></th>',dias=[];
 for(m=0;m<12;m++){var nd=new Date(ano,m+1,0).getDate();h0+='<th colspan="'+nd+'" class="mh">'+MABR[m]+'.</th>';
 for(d=1;d<=nd;d++){var dt=new Date(ano,m,d),wd=dt.getDay(),hc=(iso(dt)===hj?" hj":"")+(wd===0||wd===6?" we":"");dias.push([dt,wd]);h1+='<th class="'+hc+'">'+pad(d)+'</th>';h2+='<th class="'+hc+'">'+SEMD[wd]+'</th>';}}
-var rows=L.map(function(p){var r='<tr><td class="nm"><button class="trash" style="float:right;padding:0 0 0 4px" data-fx="'+p.id+'" aria-label="Excluir '+esc(p.n)+'" title="Excluir colaborador">'+ICO_LIX+'</button>'+(p.w?'<span class="ib">'+ICO("hourglass")+'</span> ':'')+esc(p.n)+'<br><span class="meta" style="font-weight:400">'+(p.ini?'início '+fBr(p.ini):'sem data')+'</span></td>',sd=p.ini?pIso(p.ini):null;
-dias.forEach(function(x){var df=sd?Math.round((x[0]-sd)/864e5):-1,on=df>=0&&df<30;r+='<td class="'+(x[1]===0||x[1]===6?"we ":"")+(on?"fv":"")+'">'+(on?df+1:"")+'</td>';});
+var rows=L.map(function(p){var r='<tr><td class="nm"><button class="trash" style="float:right;padding:0 0 0 4px" data-fx="'+p.id+'" aria-label="Excluir '+esc(p.n)+'" title="Excluir colaborador">'+ICO_LIX+'</button>'+(p.w?'<span class="ib">'+ICO("hourglass")+'</span> ':'')+esc(p.n)+'<br><span class="meta" style="font-weight:400">'+(p.ini?'início '+fBr(p.ini):'sem data')+(p.c?' · <span class="fctag fc-'+p.c+'">'+FCAT[p.c]+'</span>':'')+'</span></td>',sd=p.ini?pIso(p.ini):null;
+dias.forEach(function(x){var df=sd?Math.round((x[0]-sd)/864e5):-1,on=df>=0&&df<30;r+='<td class="'+(x[1]===0||x[1]===6?"we ":"")+(on?"fv"+(p.c?" fc-"+p.c:""):"")+'">'+(on?df+1:"")+'</td>';});
 return r+'</tr>';}).join("");
+$("ferLeg").innerHTML=Object.keys(FCAT).map(function(k){return '<span><i class="fc-'+k+'"></i>'+FCAT[k]+'</span>';}).join("");
 $("ferGrid").innerHTML=L.length?'<table class="fg"><thead><tr>'+h0+'</tr><tr>'+h1+'</tr><tr>'+h2+'</tr></thead><tbody>'+rows+'</tbody></table>':'<div class="empty" style="padding:12px">Nenhuma pessoa em '+ano+'. Adicione abaixo.</div>';
-$("ferLista").innerHTML=L.length?L.map(function(p){return '<li class="anv"><div style="display:flex;align-items:center;gap:6px"><span class="nmt" style="padding-right:0">'+esc(p.n)+'</span><button class="trash" data-fx="'+p.id+'" aria-label="Excluir '+esc(p.n)+'" title="Excluir colaborador">'+ICO_LIX+'</button></div><div class="anvrow"><input type="date" value="'+p.ini+'" min="'+ano+'-01-01" max="'+ano+'-12-31" data-fi="'+p.id+'" aria-label="Início das férias de '+esc(p.n)+'">'+(p.ini?'<span class="meta">até '+fBr(fimFer(p.ini))+'</span>':'')+'<button class="chip hg" aria-pressed="'+(!!p.w)+'" data-fw="'+p.id+'" aria-label="Marcar ampulheta para '+esc(p.n)+'">'+ICO("hourglass")+'</button></div></li>';}).join(""):'';
+$("ferLista").innerHTML=L.length?L.map(function(p){return '<li class="anv"><div style="display:flex;align-items:center;gap:6px"><span class="nmt" style="padding-right:0">'+esc(p.n)+'</span><button class="trash" data-fx="'+p.id+'" aria-label="Excluir '+esc(p.n)+'" title="Excluir colaborador">'+ICO_LIX+'</button></div><div class="anvrow"><input type="date" value="'+p.ini+'" min="'+ano+'-01-01" max="'+ano+'-12-31" data-fi="'+p.id+'" aria-label="Início das férias de '+esc(p.n)+'">'+(p.ini?'<span class="meta">até '+fBr(fimFer(p.ini))+'</span>':'')+'<button class="chip fcch'+(p.c?' fc-'+p.c:'')+'" data-fcid="'+p.id+'" aria-label="Escolher tipo para '+esc(p.n)+'">'+(p.c?FCAT[p.c]:'Escolher tipo')+'</button><button class="chip hg" aria-pressed="'+(!!p.w)+'" data-fw="'+p.id+'" aria-label="Marcar ampulheta para '+esc(p.n)+'">'+ICO("hourglass")+'</button></div></li>';}).join(""):'';
 function acha(id){return (S.fer[ano]||[]).filter(function(x){return x.id===id;})[0];}
 $("ferLista").querySelectorAll("[data-fi]").forEach(function(i){i.onchange=function(){var p=acha(i.dataset.fi);if(p){p.ini=i.value;save();renderFer();}};});
+$("ferLista").querySelectorAll("[data-fcid]").forEach(function(b){b.onclick=function(){var p=acha(b.dataset.fcid);if(p)abreFerCat({id:p.id,n:p.n,ini:p.ini,c:p.c});};});
 $("ferLista").querySelectorAll("[data-fw]").forEach(function(b){b.onclick=function(){var p=acha(b.dataset.fw);if(p){p.w=p.w?0:1;save();renderFer();}};});
 document.querySelectorAll("#ferLista [data-fx],#ferGrid [data-fx]").forEach(function(b){b.onclick=function(){pedirExcluir(b.dataset.fx);};});
 }
@@ -2207,7 +2313,7 @@ $("senOlho").onclick=function(){var i=$("senPass"),v=i.type==="password";i.type=
 $("senForm").onsubmit=function(e){e.preventDefault();var n=$("senNome").value.trim();if(!n)return;
 var o={g:$("senGrupo").value.trim().toUpperCase()||"OUTROS",n:n,u:$("senUser").value.trim(),p:$("senPass").value,l:urlOk($("senLink").value),o:$("senObs").value.trim()};
 if(senEdit){var p=S.senhas.filter(function(x){return x.id===senEdit;})[0];if(p){p.g=o.g;p.n=o.n;p.u=o.u;p.p=o.p;p.l=o.l;p.o=o.o;}}else{o.id=uid();S.senhas.push(o);}
-save();fechaSen();renderSen();};
+save();fechaSen();renderSen();toast("Senha salva · enviando ao banco de dados…");if(sbJa)sbJa(function(ok){toast(ok?"Senha salva no banco de dados":"Senha salva neste navegador · sem conexão com o banco de dados",ok?"ok":"erro");});};
 $("senBusca").oninput=function(){renderSen();};
 var senGrupo="*",SEN_ORD=["NUVEM","FISCAL","OMNI","GERENCIAL"];
 function senGrupos(){var g={};S.senhas.forEach(function(x){g[x.g||"OUTROS"]=1;});SEN_ORD.forEach(function(k){g[k]=1;});return Object.keys(g).sort(function(a,b){var ia=SEN_ORD.indexOf(a),ib=SEN_ORD.indexOf(b);if(ia<0)ia=99;if(ib<0)ib=99;return ia-ib||a.localeCompare(b,"pt-BR");});}
@@ -2259,19 +2365,21 @@ if(!S.ferSeed){if(!(S.fer["2027"]&&S.fer["2027"].length))S.fer["2027"]=FER_BASE.
 if(!S.folgaSeed){var FG={0:"2026-03-21",1:"2026-03-16",2:"2026-02-21",3:"2026-04-18",5:"2026-02-28",9:"2026-04-04",10:"2026-03-28",12:"2026-04-18",13:"2026-08-08",15:"2026-04-28",16:"2026-04-29",17:"2026-05-24",18:"2026-05-28",20:"2026-07-11",21:"2026-07-27",23:"2026-08-22",26:"2026-10-18",27:"2026-10-25",28:"2026-11-09",30:"2026-11-14"};for(var q in FG)if(!S.folga["b"+q])S.folga["b"+q]=FG[q];S.folgaSeed=1;save();}
 renderAtv();renderObj();renderCg();renderQb();renderAtd();renderAniv();renderFer();renderLnk();renderSen();renderHome();aplicaHash();
 /* BANCO DE DADOS (Supabase): sincroniza os dados do painel na tabela gestor_dados.
-   As senhas do cofre NÃO são enviadas: ficam só neste navegador. */
+   As senhas da aba Senhas também são enviadas. */
 (function(){
 var sb=window.sb,T="gestor_dados",ID="fortaleza-meireles",TS="gestor-sync-ts",tmr=null,pend=false,ocup=false;
 function st(k,t){var e=$("sbSt");if(!e)return;e.setAttribute("data-st",k);$("sbStT").textContent=t;}
 function hm(d){return pad(d.getHours())+":"+pad(d.getMinutes());}
 function lts(){try{return Date.parse(localStorage.getItem(TS)||"")||0;}catch(e){return 0;}}
 function sts(v){try{localStorage.setItem(TS,v);}catch(e){}}
-function dados(){var o=JSON.parse(JSON.stringify(S));delete o.senhas;delete o.senSeed;return o;}
+function dados(){return JSON.parse(JSON.stringify(S));}
 function erroTxt(er){var m=(er&&(er.message||er.code))||"";return /PGRST205|42P01|does not exist|Could not find the table/i.test(m+" "+(er&&er.code||""))?"Banco de dados: tabela gestor_dados não encontrada no Supabase":/permission denied|42501/i.test(m+" "+(er&&er.code||""))?"Banco de dados: sem permissão na tabela (rode supabase_corrigir_permissao.sql)":/row-level security/i.test(m)?"Banco de dados: bloqueado pelas regras (policies) da tabela":"Banco de dados: erro ao sincronizar ("+m.slice(0,60)+")";}
-function envia(){if(!sb)return;if(ocup){pend=true;return;}ocup=true;pend=false;var agora=new Date().toISOString();st("sync","Banco de dados: sincronizando…");
-sb.from(T).upsert({id:ID,dados:dados(),atualizado_em:agora}).then(function(r){ocup=false;if(r.error){st("erro",erroTxt(r.error));return;}sts(agora);st("ok","Banco de dados conectado · salvo às "+hm(new Date()));if(pend)envia();},function(){ocup=false;st("off","Sem conexão com o banco · dados salvos neste navegador");});}
-function aplica(row){var o=row.dados||{};o.senhas=S.senhas;o.senSeed=S.senSeed;try{localStorage.setItem(KEY,JSON.stringify(o));}catch(e){}sts(row.atualizado_em);try{sessionStorage.setItem("sb-recarregou","1");}catch(e){}location.reload();}
+var cbs=[];function envia(cb){if(cb)cbs.push(cb);if(!sb){fim(false);return;}if(ocup){pend=true;return;}ocup=true;pend=false;var agora=new Date().toISOString();st("sync","Banco de dados: sincronizando…");
+sb.from(T).upsert({id:ID,dados:dados(),atualizado_em:agora}).then(function(r){ocup=false;if(r.error){st("erro",erroTxt(r.error));fim(false);return;}sts(agora);st("ok","Banco de dados conectado · salvo às "+hm(new Date()));if(pend)envia();else fim(true);},function(){ocup=false;st("off","Sem conexão com o banco · dados salvos neste navegador");fim(false);});}
+function fim(ok){var l=cbs;cbs=[];l.forEach(function(f){try{f(ok);}catch(e){}});}
+function aplica(row){var o=row.dados||{};if(!o.senhas){o.senhas=S.senhas;o.senSeed=S.senSeed;}try{localStorage.setItem(KEY,JSON.stringify(o));}catch(e){}sts(row.atualizado_em);try{sessionStorage.setItem("sb-recarregou","1");}catch(e){}location.reload();}
 function busca(cb){sb.from(T).select("dados,atualizado_em").eq("id",ID).maybeSingle().then(function(r){cb(r.error,r.data);},function(e){cb(e||{message:"rede"},null);});}
+sbJa=function(cb){clearTimeout(tmr);tmr=null;envia(cb);};
 if(!sb){st("off","Banco de dados indisponível · dados salvos neste navegador");return;}
 sbAgenda=function(){sts(new Date().toISOString());st("sync","Banco de dados: alterações pendentes…");clearTimeout(tmr);tmr=setTimeout(envia,1500);};
 st("sync","Banco de dados: conectando…");
