@@ -1837,8 +1837,23 @@ function cgEsc(c){return esc(c==null?"":String(c));}
 var CGIC={v:["chart","#009ca6"],pa:["bread","#ff8200"],cx:["coins","#243353"],uc:["box","#7eb339"],np:["smile","#1f67c9"]};
 var cgModo="site",cgAb=null;try{cgModo=localStorage.getItem("cg-modo")||"site";}catch(x){}
 function cgAbre(){if(cgAb)return;cgAb={};var c=new Date();if(cgAno===c.getFullYear()){cgAb[c.getMonth()]=1;if(c.getMonth())cgAb[c.getMonth()-1]=1;}else cgAb[0]=1;}
+var cgVista="nav",cgNavAno=null,cgNavMes=null;try{cgVista=localStorage.getItem("cg-vista")||"nav";}catch(x){}
+function cgLado(){return '<button type="button" class="qblado" id="cgLado" aria-pressed="'+(cgVista==="completo")+'" title="'+(cgVista==="completo"?"Voltar para a navegação por ano e mês":"Ver a página completa do controle gerencial")+'">'+ICO(cgVista==="completo"?"grid":"chart")+'<span>'+(cgVista==="completo"?"Por ano e mês":"Visão completa")+'</span></button>';}
+function cgLigaLado(){$("cgLado").onclick=function(){cgVista=cgVista==="completo"?"nav":"completo";try{localStorage.setItem("cg-vista",cgVista);}catch(x){}if(cgVista==="completo"&&cgNavAno!=null){cgAno=cgNavAno;cgAb=null;}renderCg();window.scrollTo(0,0);};}
+function cgVendaAno(a){var b=0,c=0,tem=0;for(var m=0;m<12;m++){var cv=cgCalc(cgYm(a,m),"v");if(CGI.some(function(x){var it=cgIt(cgYm(a,m),x[0]);return it.p||it.r;}))tem=1;if(cv.c>0){c+=cv.c;if(cv.b)b+=cv.b;}}return{b:b,c:c,tem:tem};}
 function renderCg(){
-var R=$("cgRoot"),cur=new Date(),i,h="",cl=cgModo==="planilha";cgAbre();
+var R=$("cgRoot"),cur=new Date(),h;
+if(cgVista==="completo"){cgRenderCompleto(null);return;}
+if(cgNavAno==null){
+h='<div class="qbnav"><p class="meta qbnavt">Escolha o ano</p><div class="yrs qbyrs">'+[2026,2027,2028,2029,2030].map(function(a){var t=cgVendaAno(a);return '<button class="big" data-ca="'+a+'">'+a+'<small>'+(t.c?'Vendido '+fR(t.c).replace(",00","")+(t.b?' · '+fP(t.c/t.b,0)+' do projetado':''):t.tem?'Projetado lançado':'Sem lançamentos')+'</small></button>';}).join("")+'</div></div>'+cgLado();
+R.innerHTML=h;R.querySelectorAll("[data-ca]").forEach(function(b){b.onclick=function(){cgNavAno=+b.dataset.ca;renderCg();window.scrollTo(0,0);};});cgLigaLado();return;}
+if(cgNavMes==null){
+h='<div class="qbnav"><div class="qbcrumb"><button type="button" class="sec qbvolta" id="cgVolta">'+ICO("chevL")+'Anos</button><b>'+cgNavAno+'</b></div><p class="meta qbnavt">Escolha o mês</p><div class="mgrid qbmg">'+MESES.map(function(nm,m){var ym=cgYm(cgNavAno,m),cv=cgCalc(ym,"v"),vp=typeof cv.D==="number"&&!isNaN(cv.D)?cv.D:null,tem=CGI.some(function(x){var it=cgIt(ym,x[0]);return it.p||it.r;}),at=cgNavAno===cur.getFullYear()&&m===cur.getMonth();
+return '<button class="'+(at?'hoje':'')+'" data-cm="'+m+'"><span class="qbmn"><i class="'+(tem?'ok':'')+'"></i>'+nm+'</span><small class="'+(vp!==null?(vp>=1?'qbpos':'qbneg'):'')+'">'+(vp!==null?'Venda '+fP(vp,2):tem?'Projetado lançado':'Sem lançamentos')+'</small></button>';}).join("")+'</div></div>'+cgLado();
+R.innerHTML=h;$("cgVolta").onclick=function(){cgNavAno=null;renderCg();};R.querySelectorAll("[data-cm]").forEach(function(b){b.onclick=function(){cgNavMes=+b.dataset.cm;renderCg();window.scrollTo(0,0);};});cgLigaLado();return;}
+cgAno=cgNavAno;cgRenderCompleto(cgNavMes);}
+function cgRenderCompleto(so){
+var R=$("cgRoot"),cur=new Date(),i,h="",cl=cgModo==="planilha",um=so!=null;cgAbre();
 /* escala de cor da DIFERENÇA % de USO E CONSUMO (mín. verde, 50º percentil amarelo, máx. vermelho) */
 var us=[];for(i=0;i<12;i++){var q=cgCalc(cgYm(cgAno,i),"uc");if(typeof q.D==="number"&&!isNaN(q.D))us.push(q.D);}
 us.sort(function(a,b){return a-b;});var mn=us[0],mx=us[us.length-1],md=us.length?(us.length%2?us[(us.length-1)/2]:(us[us.length/2-1]+us[us.length/2])/2):0;
@@ -1852,11 +1867,12 @@ var qn=cgCalc(ym0,"np");if(qn.c!==null&&!isNaN(qn.c))nps.push(qn.c);}
 rk.sort(function(a,b){return b.v-a.v;});
 var dv=sB?sC/sB:null,dd=dB?dC/dB:null,nm2=nps.length?nps.reduce(function(a,b){return a+b;},0)/nps.length:null;
 function bar(v,cor){return '<span class="cgkb"><i style="width:'+Math.max(0,Math.min(100,v*100))+'%;background:'+cor+'"></i></span>';}
-h+='<div class="cgroot'+(cl?' cl':'')+'">';
-h+='<div class="cgbar1"><div class="cgano1"><button type="button" class="cgnv" id="cgAnoAnt" aria-label="Ano anterior">'+ICO("chevL")+'</button><div class="cganot"><small>Exercício</small><b>'+cgAno+'</b></div><button type="button" class="cgnv" id="cgAnoProx" aria-label="Próximo ano">'+ICO("chevR")+'</button>'+(cgAno!==cur.getFullYear()?'<button type="button" class="cgtx" id="cgAnoHoje">Ano atual</button>':'')+'</div>'
+h+='<div class="cgroot'+(cl?' cl':'')+(um?' qbum':'')+'">';
+if(um)h+='<div class="cgbar1"><div class="qbcrumb"><button type="button" class="sec qbvolta" id="cgVoltaM">'+ICO("chevL")+cgNavAno+'</button><button type="button" class="cgnv" id="cgMesAnt" aria-label="Mês anterior"'+(so===0?' disabled':'')+'>'+ICO("chevL")+'</button><b>'+MESES[so]+' de '+cgAno+'</b><button type="button" class="cgnv" id="cgMesProx" aria-label="Próximo mês"'+(so===11?' disabled':'')+'>'+ICO("chevR")+'</button></div><div class="cgops"><div class="cgseg" role="group" aria-label="Modo de exibição"><button type="button" data-cgmodo="site" aria-pressed="'+!cl+'">'+ICO("grid")+'Painel</button><button type="button" data-cgmodo="planilha" aria-pressed="'+cl+'">'+ICO("tasks")+'Planilha</button></div></div></div>';
+else h+='<div class="cgbar1"><div class="cgano1"><button type="button" class="cgnv" id="cgAnoAnt" aria-label="Ano anterior">'+ICO("chevL")+'</button><div class="cganot"><small>Exercício</small><b>'+cgAno+'</b></div><button type="button" class="cgnv" id="cgAnoProx" aria-label="Próximo ano">'+ICO("chevR")+'</button>'+(cgAno!==cur.getFullYear()?'<button type="button" class="cgtx" id="cgAnoHoje">Ano atual</button>':'')+'</div>'
 +'<div class="cgops"><div class="cgseg" role="group" aria-label="Modo de exibição"><button type="button" data-cgmodo="site" aria-pressed="'+!cl+'">'+ICO("grid")+'Painel</button><button type="button" data-cgmodo="planilha" aria-pressed="'+cl+'">'+ICO("tasks")+'Planilha</button></div>'
 +(cl?'':'<button type="button" class="cgtx" id="cgTodos">'+(Object.keys(cgAb).length>=12?"Recolher todos":"Expandir todos")+'</button>')+'</div></div>';
-h+='<div class="cgresumo"><div class="cgkpis">'
+if(!um)h+='<div class="cgresumo"><div class="cgkpis">'
 +'<div class="cgk"><span class="cgki" style="background:#009ca6">'+ICO("chart")+'</span><div><small>Vendido no ano</small><b>'+(sC?fR(sC).replace(",00",""):"—")+'</b><em>'+(dv!==null?fP(dv,2)+' do projetado':'Sem vendas lançadas')+'</em>'+(dv!==null?bar(dv,dv>=1?"#7eb339":"#009ca6"):'')+'</div></div>'
 +'<div class="cgk"><span class="cgki" style="background:#7eb339">'+ICO("target")+'</span><div><small>Meta de venda batida</small><b>'+nb+'<span> de '+nm+(nm===1?" mês":" meses")+'</span></b><em>'+(nm?fP(nb/nm,0)+' dos meses lançados':'—')+'</em>'+(nm?bar(nb/nm,"#7eb339"):'')+'</div></div>'
 +'<div class="cgk"><span class="cgki" style="background:#ff8200">'+ICO("coins")+'</span><div><small>Despesas x verba</small><b>'+(dd!==null?fP(dd,2):"—")+'</b><em>'+(dd!==null?fR(dC)+' de '+fR(dB):'Padaria, caixinha e uso e consumo')+'</em>'+(dd!==null?bar(dd,dd>1?"#e03c31":"#ff8200"):'')+'</div></div>'
@@ -1869,10 +1885,10 @@ return '<tr class="r'+(j+1)+'"><th class="cgn"><span>#'+(j+1)+'</span></th>'
 +'<td class="cgtm"><select class="cgtin cgtsel" data-t="'+j+'|m" data-ref="K'+(11+j)+'" aria-label="Top vendas #'+(j+1)+': mês"><option value="">—</option>'+MESES.map(function(n,i){return '<option value="'+i+'"'+(o.m===i?' selected':'')+'>'+n.toLowerCase()+'/'+cgAno+'</option>';}).join("")+'</select></td>'
 +'<td class="cgtval"><input class="cgtin cgtv" data-t="'+j+'|v" data-ref="L'+(11+j)+'" value="'+cgEsc(fv)+'" placeholder="R$ 0,00" inputmode="decimal" spellcheck="false" aria-label="Top vendas #'+(j+1)+': valor"></td>'
 +'<td class="cgtgo">'+(o.m!=null?'<button type="button" class="cgtir" data-cgir="'+o.m+'" aria-label="Abrir '+MESES[o.m]+'">'+ICO("chevR")+'</button>':'')+'</td></tr>';}).join("")+'</table>';})()+'</aside></div>';
-h+='<div class="cgsticky"><nav class="cgchips" aria-label="Meses">'+MABR.map(function(a,m){var at=cgAno===cur.getFullYear()&&m===cur.getMonth();return '<button type="button" class="cgchip'+(at?' at':'')+'" data-cgir="'+m+'" title="'+MESES[m]+(stM[m]==="ok"?': meta de venda atingida':stM[m]==="no"?': meta de venda não atingida':'')+'"><i class="'+stM[m]+'"></i>'+a+'</button>';}).join("")+'</nav>'
+h+='<div class="cgsticky">'+(um?'':'<nav class="cgchips" aria-label="Meses">'+MABR.map(function(a,m){var at=cgAno===cur.getFullYear()&&m===cur.getMonth();return '<button type="button" class="cgchip'+(at?' at':'')+'" data-cgir="'+m+'" title="'+MESES[m]+(stM[m]==="ok"?': meta de venda atingida':stM[m]==="no"?': meta de venda não atingida':'')+'"><i class="'+stM[m]+'"></i>'+a+'</button>';}).join("")+'</nav>')
 +'<div class="cgfx" id="cgFx"><span class="cgref" id="cgRef">'+cgAno+'</span><span class="cgfxi">fx</span><span class="cgfxv" id="cgFxV">Clique numa célula para ver o valor ou a fórmula.</span></div></div>';
 h+='<div class="cgmeses">';
-for(var m=0;m<12;m++){var ym=cgYm(cgAno,m),atual=cgAno===cur.getFullYear()&&m===cur.getMonth(),vaz=!CGI.some(function(x){return cgIt(ym,x[0]).p;}),pa=m?cgYm(cgAno,m-1):cgYm(cgAno-1,11),ant=CGI.some(function(x){return cgIt(pa,x[0]).p;}),ab=cl||cgAb[m];
+for(var m=0;m<12;m++){if(um&&m!==so)continue;var ym=cgYm(cgAno,m),atual=cgAno===cur.getFullYear()&&m===cur.getMonth(),vaz=!CGI.some(function(x){return cgIt(ym,x[0]).p;}),pa=m?cgYm(cgAno,m-1):cgYm(cgAno-1,11),ant=CGI.some(function(x){return cgIt(pa,x[0]).p;}),ab=cl||cgAb[m]||um;
 var cvm=cgCalc(ym,"v"),nat=0,nst=0,ult="";CGI.forEach(function(x){var it=cgIt(ym,x[0]);if(it.st&&it.st!=="-"){nst++;if(it.st==="ATINGIDO")nat++;}if(it.d){var u=it.d+" "+(it.h||"");if(u>ult)ult=u;}});
 var vp=typeof cvm.D==="number"&&!isNaN(cvm.D)?cvm.D:null,cpb=vaz&&ant?'<button type="button" class="cgcp" data-cgcp="'+m+'">'+ICO("plus")+'Copiar projetado de '+MESES[m?m-1:11].toLowerCase()+'</button>':'';
 h+='<section class="cgbloco'+(atual?' atual':'')+(ab?'':' fechado')+'" id="cgM'+m+'">'
@@ -1898,8 +1914,9 @@ h+='<tr><th scope="row" class="cgl"><span class="cgli" style="background:'+CGIC[
 +'<td class="cgdk"><input type="text" class="cgin cgdt" data-c="'+id+'|h" data-ref="H'+rw+'" value="'+cgEsc(it.h||"")+'" placeholder="hh:mm" inputmode="numeric" maxlength="5" aria-label="'+MESES[m]+' '+x[1]+' atualizado em (hora)"></td></tr>';});
 h+='</table></div></div></section>';}
 h+='</div><p class="meta cgleg"><span class="cgfxi2">fx</span> DIFERENÇA % <b>=C/B</b> (realizado ÷ projetado) · DIFERENÇA $$$ <b>=C−B</b> (realizado − projetado). No REALIZADO você pode digitar um valor ou uma fórmula de soma, como na planilha: <b>=493+67+35</b>. ATUALIZADO EM é preenchido sozinho quando o projetado ou o realizado muda e também pode ser editado.</p></div>';
-R.innerHTML=h;
-$("cgAnoAnt").onclick=function(){cgAno--;cgAb=null;renderCg();};$("cgAnoProx").onclick=function(){cgAno++;cgAb=null;renderCg();};
+R.innerHTML=h+cgLado();cgLigaLado();
+if(um){$("cgVoltaM").onclick=function(){cgNavMes=null;renderCg();};$("cgMesAnt").onclick=function(){if(cgNavMes>0){cgNavMes--;renderCg();}};$("cgMesProx").onclick=function(){if(cgNavMes<11){cgNavMes++;renderCg();}};}
+if($("cgAnoAnt"))$("cgAnoAnt").onclick=function(){cgAno--;cgAb=null;renderCg();};if($("cgAnoProx"))$("cgAnoProx").onclick=function(){cgAno++;cgAb=null;renderCg();};
 if($("cgAnoHoje"))$("cgAnoHoje").onclick=function(){cgAno=cur.getFullYear();cgAb=null;renderCg();};
 if($("cgTodos"))$("cgTodos").onclick=function(){var t=Object.keys(cgAb).length>=12;cgAb={};if(!t)for(var q=0;q<12;q++)cgAb[q]=1;renderCg();};
 if($("cgTAuto"))$("cgTAuto").onclick=function(){delete S.cgtop[cgAno];save();renderCg();};
